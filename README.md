@@ -1,145 +1,118 @@
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&width=435&lines=Bienvenidos+a+mi+GitHub!;Soy+Nico+Piñera+🚀)](https://git.io/typing-svg)
+<img src="https://user-images.githubusercontent.com/5713670/87202985-820dcb80-c2b6-11ea-9f56-7ec461c497c3.gif" alt="Gato de GitHub animado" width="180">
+
+# Nico Piñera
+
+**Infraestructura · DevOps/SRE · Backend**
+
+Córdoba, Argentina
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nicolas-pi%C3%B1era-07860727b/)
+[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nicolaspinera@gmail.com)
+[![Stack-dos](https://img.shields.io/badge/Stack--dos-24292f?style=for-the-badge&logo=github&logoColor=white)](https://stack-dos.github.io/porfolio_stack-dos/)
 
 </div>
 
-# 👋 ¡Hola! Soy **Nico Piñera**
+Estudiante avanzado de **Ingeniería en Computación** en la UNC (95 % de la carrera). Trabajo en el data center de la universidad con servidores físicos, clusters Proxmox y herramientas propias de monitoreo en Python. También desarrollo aplicaciones web con Next.js, Supabase y Vercel.
 
-<img align='right' src='https://user-images.githubusercontent.com/5713670/87202985-820dcb80-c2b6-11ea-9f56-7ec461c497c3.gif' width='200"'>
+Busco crecer en infraestructura, DevOps/SRE o desarrollo backend.
 
-🎓 **Estudiante avanzado de Ingeniería en Computación (66%)** en la Facultad de Ciencias Exactas, Físicas y Naturales – Universidad Nacional de Córdoba, Argentina.  
+## Experiencia
 
-💻 Interesado en el desarrollo de **software, sistemas embebidos, IoT, control, comunicaciones digitales y DevOps**.  
+**Practicante de Infraestructura y Automatización** · Prosecretaría de Informática, UNC · *dic 2025 – actualidad*
 
-🧩 **Autodidacta, curioso y orientado a la resolución de problemas**, disfruto aprender nuevas tecnologías y aplicarlas en proyectos prácticos.  
+- Puesta en marcha de servidores Dell, HP y Lenovo, creación de clusters Proxmox VE y migración de máquinas virtuales desde VMware.
+- Desarrollo y despliegue de las herramientas internas de monitoreo e inventario que se detallan abajo.
 
----
+**Desarrollador freelance** · Sistema de gestión para un sanatorio, en equipo · *nov 2026 – actualidad*
 
-## 🧠 Conocimientos Técnicos
+- Órdenes de pago, retenciones y autorizaciones, con permisos a nivel de fila y columna en PostgreSQL.
 
-<p align="center"> 
-  <a href="https://skillicons.dev"> 
-    <img src="https://skillicons.dev/icons?i=git,github,gitlab,gmail,grafana,html,latex,prometheus,sqlite,sublime,c,go,cpp,java,py,docker,flask,octave,linux,vscode,md,ubuntu,vscode,windows,mint,discord&perline=12" /> 
-  </a> 
-</p>
+## Proyectos
 
-**Lenguajes:**  
-- C (intermedio), C++, Python, Java, Go, Assembly (PIC), Bash  
+### Herramientas para el data center
 
-**Herramientas y tecnologías:**  
-- Git & GitHub  
-- Docker (contenedores y servicios básicos)  
-- Prometheus y Grafana (monitoreo de sistemas)  
-- Jupyter Notebooks y Markdown  
-- VS Code, NetBeans, MPLAB X, Proteus  
+Están en producción en la UNC, así que los repositorios son privados.
 
-**Temas y áreas de interés:**  
-- Sistemas embebidos (PIC16F887, LPC1769)  
-- Comunicaciones digitales y control automático  
-- Desarrollo de software backend y APIs REST  
-- Monitoreo de sistemas, scripting y automatización  
+**Monitoreo de UPS y PDU.** Dos servicios que consultan por SNMP 27 UPS y 14 PDU: baterías, carga, temperatura y humedad. Publican las métricas en Grafana y avisan en Google Chat cuando una alerta aparece o se resuelve. En los PDU, las alertas usan histéresis para no repetirse cuando un valor oscila cerca del límite.
 
-**Sistemas operativos:** Linux (Ubuntu, Mint), Windows  
+`Python` `SNMP` `Docker` `Telegraf` `InfluxDB` `Grafana` `SQLite`
 
----
+**Inventario de discos.** App web con API en Flask y frontend en React. Cada 6 horas se sincroniza con las placas de gestión de los servidores y guarda el historial de cada disco. El acceso a los servidores de storage se configura con Ansible.
 
-## 🧩 Proyectos Destacados
+`Python` `Flask` `React` `TypeScript` `Redfish` `SNMP` `Ansible` `Apache`
 
-🔹 **Monitor de estadísticas de Linux (C + Prometheus + Grafana)**  
-Desarrollo de una herramienta para obtener y visualizar métricas del sistema (CPU, RAM, procesos, etc.).  
-Incluye una **mini shell interactiva** para gestionar las consultas.  
-📁 *Repositorio privado en desarrollo.*
+**Cómo se despliegan.** Un merge a `main` llega solo a producción:
 
-🔹 **Sistema de Control de Horno Eléctrico**  
-Investigacion y diseño de un sistema de control para un horno electrico  
-📁 [Sistema de Control de Horno Electrico](https://github.com/nicopinera/sistema_control_tp.git)
+1. GitLab CI corre linters, tipos, tests con cobertura mínima (85 % a 99 %, según el proyecto) y auditoría de dependencias.
+2. La VM detecta el commit nuevo y lo despliega. UPS y PDU prueban la imagen Docker antes de activarla; el inventario hace un backup de la base.
+3. Si algo falla, queda en uso la versión anterior.
 
-🔹 **Simulador de Comunicaciones Digitales (Python y Jupyter Notebook)**  
-Implementación de transmisor, canal AWGN y receptor con criterios ML/MAP y filtro casado.  
-📁 [Simulador de Comunicacion Digital](https://github.com/nicopinera/com-dig)
+### Aplicaciones web con Supabase y Vercel
 
-🔹 **Sensor de Temperatura (Asembler - PIC16F887)**  
-Trabajo Práctico de Electrónica Digital 2 utilizando el microcontrolador PIC16F887. 
-El proyecto implementa los módulos de ADC y UART, multiplexación de display de 7 segmentos.  
-📁 [Horno Electrico](https://github.com/nicopinera/elec_dig_2)
+**[Asistencia para coaches](https://github.com/nicopinera/asistencia-coach-basquet)** · [Ver demo](https://asistencia-coach-basquet.vercel.app). Reemplaza las planillas de Excel con las que tomaba asistencia como entrenador de básquet.
 
-🔹 **Sistema de Comunicación IoT con Python y MQTT**  
- Implementé un sistema que recibe, procesa y almacena información mediante un broker MQTT, aplicando POO y manejo de bases de datos. El proyecto integra comunicación eficiente y persistencia en una solución ligera y extensible.  
-📁 [MQTT](https://github.com/nicopinera/com-datos/tree/main/TP-05)
+- Cada entrenador ve solo sus datos, con Row Level Security en PostgreSQL y Supabase Auth.
+- GitHub Actions prueba la base con pgTAP y después aplica las migraciones en producción.
+- Un backup semanal de la base se guarda cifrado.
 
-🔹 **Osciloscopio y Generador de señales (C - LPC1769)**  
-Trabajo practico utilizando la LPC1769 en el cual se realizo un sistema en el cual, a través de switches se puede seleccionar la función a generar (Escalador, triangular, seno, escalón) 
-o se puede habilitar el sensado de una señal por ADC y enviado por UART para que lo reciba un programa en Python y lo grafique. Se utilizaron Módulos ADC, DAC, UART, DMA.  
-📁 [Osciloscopio](https://github.com/nicopinera/tpfinal_digital3)
+**Gestión de ventas para un comercio de repuestos** · *Repositorio privado*. Ventas, gastos, proveedores y deudas, con tests end-to-end en Playwright.
 
----
+`Next.js` `TypeScript` `PostgreSQL` `Supabase` `Vercel` `GitHub Actions`
 
-## 📚 Formación
+### Más proyectos
 
-🎓 **Bachiller en Economia y Administracion**  
-Colegio secundario Instituto Jesuita Sagrada Familia
-*(2013 – 2020)*
+| Proyecto | Qué es | Stack |
+| --- | --- | --- |
+| [**StatsPro**](https://github.com/Stack-dos/app_estadisticas) | App de escritorio offline para que entrenadores de básquet carguen partidos y obtengan estadísticas avanzadas. Hecha en equipo en Stack-dos, con [instaladores para Windows y Linux](https://github.com/Stack-dos/app_estadisticas/releases). | Python, Flet, SQLite |
+| [**Procesador RISC-V**](https://github.com/nicopinera/tps-arqui) | Pipeline RV32I de 5 etapas a 85 MHz sobre FPGA, con forwarding y manejo de riesgos. Se programa y depura por UART desde una app propia, con ensamblador y simulador. El CI compara el hardware contra un modelo de referencia. Hecho en equipo. | Verilog, Python, Basys 3 |
+| [**Herramientas de sistema para Linux**](https://github.com/nicopinera/modulo_monitoreo_linux) | Métricas de `/proc` exportadas a Prometheus, una shell con IPC y un asignador de memoria propio. | C, CMake, Prometheus |
+| [**Capa física de LoRa**](https://github.com/nicopinera/com-dig) | Modulación y demodulación LoRa a partir de papers, validada con curvas de error y probada con SDR. | Python, NumPy |
+| [**Generador y adquisidor de señales**](https://github.com/nicopinera/tpfinal_digital3) | Firmware que genera señales por DAC con DMA y muestrea por ADC, con gráfico y FFT en la PC. | C, LPC1769, Python |
 
-🎓 **Ingeniería en Computación**  
-Facultad de Ciencias Exactas, Físicas y Naturales – Universidad Nacional de Córdoba  
-*(66% completado, 2021 – Actualidad)*
+## Desarrollo con IA
 
-📘 **Cursos complementarios:**  
-- Cisco CCNA: *Introducción a las Redes*  
-- Cisco *CyberOps*  
-- Inglés: nivel básico  
-- Formación autodidacta en Prometheus, Grafana, Docker y Go  
+Uso **Claude Code** y **GitHub Copilot** en mi trabajo diario. Parto de un documento de requisitos y decisiones de diseño escritas, y verifico el resultado con tests, tipos y CI.
 
----
+## Stack
 
-## 🧩 Otras experiencias
+| | |
+| --- | --- |
+| **Infraestructura** | <img src="https://skillicons.dev/icons?i=linux,docker,kubernetes,ansible,grafana,prometheus,bash" alt="Linux, Docker, Kubernetes, Ansible, Grafana, Prometheus, Bash" height="40"> |
+| **Backend y web** | <img src="https://skillicons.dev/icons?i=py,go,flask,postgres,sqlite,supabase,ts,react,nextjs" alt="Python, Go, Flask, PostgreSQL, SQLite, Supabase, TypeScript, React, Next.js" height="40"> |
+| **Sistemas y embebidos** | <img src="https://skillicons.dev/icons?i=c,cpp,cmake" alt="C, C++, CMake" height="40"> |
+| **CI/CD** | <img src="https://skillicons.dev/icons?i=git,githubactions,gitlab,vercel" alt="Git, GitHub Actions, GitLab, Vercel" height="40"> |
 
-🏀 **Entrenador de Básquet Nivel 3 (ENEBA)**  
-Especializado en minibasquet (4 a 13 años) y dirección de equipos mayores.  
-Desarrollo de habilidades en liderazgo, comunicación, gestión de grupo y planificación.
-*(2020 – Actualidad)*
+También uso Proxmox VE, VMware, SNMP, Redfish, Telegraf, InfluxDB, Zabbix, Verilog y Assembly.
 
----
-
-## 📊 Estadísticas de GitHub
+## Actividad
 
 <div align="center">
 
-[![GitHub Streak](https://streak-stats.demolab.com?user=nicopinera&theme=dracula&locale=es&date_format=j%20M%5B%20Y%5D&card_width=830)](https://git.io/streak-stats)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nicopinera/nicopinera/output/stats-dark.svg">
+  <img src="https://raw.githubusercontent.com/nicopinera/nicopinera/output/stats.svg" alt="Estadísticas de GitHub" height="165">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nicopinera/nicopinera/output/langs-dark.svg">
+  <img src="https://raw.githubusercontent.com/nicopinera/nicopinera/output/langs.svg" alt="Lenguajes más usados" height="165">
+</picture>
 
-![](https://komarev.com/ghpvc/?username=nicopinera&color=brightgreen)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=nicopinera&locale=es&hide_border=true&theme=github-dark-blue">
+  <img src="https://streak-stats.demolab.com?user=nicopinera&locale=es&hide_border=true" alt="Racha de contribuciones">
+</picture>
 
-[![wakatime](https://wakatime.com/badge/user/526bc2fa-8609-4567-a275-5d1be9077781.svg)](https://wakatime.com/@526bc2fa-8609-4567-a275-5d1be9077781)
-
-![](https://github-readme-activity-graph.vercel.app/graph?username=nicopinera&theme=react-dark&hide_border=true)
-
-</div>
-
-📌 **Lenguajes más usados (WakaTime):** 
-<div align="center"> 
-  
-  [![Lenguajes](https://wakatime.com/share/@nicopinera/07bedd40-3ce2-4732-b5b4-91eebf89e869.svg)](https://wakatime.com/@nicopinera)
-  
-</div>
-
----
-
-## 🌐 Contacto
-
-<div align="center">
-
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nicolas-pi%C3%B1era-07860727b/)
-[![Gmail](https://img.shields.io/badge/-Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nicolaspinera@gmail.com)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nicopinera/nicopinera/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/nicopinera/nicopinera/output/snake.svg" alt="Viborita que recorre el gráfico de contribuciones">
+</picture>
 
 </div>
 
----
+## Formación y otros
 
-## 🎯 Objetivo Profesional
-
-Seguir desarrollándome como ingeniero en computación, integrando mis conocimientos en software, sistemas embebidos y monitoreo de sistemas.  
-Mi meta es participar en proyectos que combinen programación, electrónica y análisis de datos, aportando soluciones eficientes e innovadoras.
-
----
-
+- **Ingeniería en Computación**, FCEFyN, UNC (2021 – actualidad)
+- **Cursos de Cisco:** CCNA Introducción a las Redes y CyberOps
+- **Entrenador de básquet**, Nivel 3 ENEBA (2020 – 2025). De ahí salieron StatsPro y la app de asistencia.
