@@ -1,20 +1,22 @@
-<div align="center">
-
-<img src="https://user-images.githubusercontent.com/5713670/87202985-820dcb80-c2b6-11ea-9f56-7ec461c497c3.gif" alt="Gato de GitHub animado" width="180">
+<img align="right" src="https://user-images.githubusercontent.com/5713670/87202985-820dcb80-c2b6-11ea-9f56-7ec461c497c3.gif" alt="Gato de GitHub animado" width="230">
 
 # Nico Piñera
-
-**Infraestructura · DevOps/SRE · Backend**
-
-Córdoba, Argentina
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nicolas-pi%C3%B1era-07860727b/)
 [![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nicolaspinera@gmail.com)
 [![Stack-dos](https://img.shields.io/badge/Stack--dos-24292f?style=for-the-badge&logo=github&logoColor=white)](https://stack-dos.github.io/porfolio_stack-dos/)
 
-</div>
+```yaml
+rol: Infraestructura · DevOps/SRE · Backend
+ubicación: Córdoba, Argentina
+estudios: Ingeniería en Computación, UNC (95 %)
+trabajo: Data center de la UNC
+infra: [Linux, Proxmox, Docker, Ansible, Grafana]
+desarrollo: [Python, TypeScript, Next.js, Supabase]
+ia: [Claude Code, GitHub Copilot]
+```
 
-Estudiante avanzado de **Ingeniería en Computación** en la UNC (95 % de la carrera). Trabajo en el data center de la universidad con servidores físicos, clusters Proxmox y herramientas propias de monitoreo en Python. También desarrollo aplicaciones web con Next.js, Supabase y Vercel.
+Trabajo en el data center de la universidad con servidores físicos, clusters Proxmox y herramientas propias de monitoreo en Python. También desarrollo aplicaciones web con Next.js, Supabase y Vercel.
 
 Busco crecer en infraestructura, DevOps/SRE o desarrollo backend.
 
